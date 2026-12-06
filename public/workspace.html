@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" data-theme="terracotta">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Workspace | Group Project Museum</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/vendor/supabase.js"></script>
+  <script type="module" src="/workspace.js"></script>
+</head>
+<body class="live-workspace">
+  <svg width="0" height="0" aria-hidden="true" class="gallery-symbols"><symbol id="g-overview" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="g-mine" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm6 10H3v-2a5 5 0 0 1 5-5h1m6 3 2 2 4-4"/></symbol>
+<symbol id="g-exhibit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 4l9 5H3Zm2 2v7m5-7v7m4-7v7m5-7v7M3 20h18"/></symbol>
+<symbol id="g-timeline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><path d="M4 5v14m5-12h11m-11 5h8m-8 5h5"/></symbol>
+<symbol id="g-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+<symbol id="g-tasks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01"/></symbol>
+<symbol id="g-friends" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2m18 0v-2a4 4 0 0 0-3-3.9M9.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM17 3.2a4 4 0 0 1 0 7.6"/></symbol>
+<symbol id="g-invitations" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 8 9 6 9-6"/></symbol>
+<symbol id="g-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+<symbol id="g-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="g-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2 6m2-12v6h-6"/></symbol>
+<symbol id="g-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="g-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="g-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+<symbol id="g-warning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 9 15H3L12 4Zm0 6v4m0 2h.01"/></symbol></svg>
+  <a class="skip" href="#workspace-main">Skip to content</a>
+  <div class="layout gallery-workspace">
+    <aside class="sidebar">
+      <a class="brand" href="/#museum">
+        <span class="museum-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Group Project<br>Museum</span>
+      </a>
+      <div class="nav-group">Workspace</div>
+      <nav aria-label="Workspace">
+        <a href="#overview" aria-current="page"><svg class="ui-icon" aria-hidden="true"><use href="#g-overview"/></svg>Overview</a>
+        <a href="#my-tasks"><svg class="ui-icon" aria-hidden="true"><use href="#g-mine"/></svg>My Tasks</a>
+        <a href="#timeline"><svg class="ui-icon" aria-hidden="true"><use href="#g-timeline"/></svg>Timeline</a>
+        <a href="#exhibit"><svg class="ui-icon" aria-hidden="true"><use href="#g-exhibit"/></svg>Project exhibit</a>
+        <a href="#calendar"><svg class="ui-icon" aria-hidden="true"><use href="#g-calendar"/></svg>Calendar</a>
+        <a href="#projects"><svg class="ui-icon" aria-hidden="true"><use href="#g-tasks"/></svg>Projects</a>
+      </nav>
+      <div class="nav-group">Team</div>
+      <nav aria-label="Team">
+        <a href="#friends"><svg class="ui-icon" aria-hidden="true"><use href="#g-friends"/></svg>Friends</a>
+        <a href="#invitations"><svg class="ui-icon" aria-hidden="true"><use href="#g-invitations"/></svg>Invitations</a>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="exhibit-link" href="/#museum"><svg class="ui-icon" aria-hidden="true"><use href="#g-play"/></svg>Museum replay<svg class="ui-icon" aria-hidden="true"><use href="#g-next"/></svg></a>
+        <a class="profile gallery-account" href="/account">
+          <span class="avatar" id="workspace-avatar" aria-hidden="true">G</span>
+          <span><strong id="workspace-identity">Your account</strong><small id="workspace-account-id"></small></span>
+        </a>
+      </div>
+    </aside>
+    <main id="workspace-main" tabindex="-1">
+      <header class="top gallery-top">
+        <div>
+          <p class="crumb" id="project-context">Team workspace</p>
+          <h1 id="workspace-page-title" tabindex="-1">Project overview</h1>
+        </div>
+        <figure class="gallery-motion" id="gallery-motion" hidden>
+          <div class="gallery-motion-crop" aria-hidden="true">
+            <video id="gallery-motion-video" muted loop playsinline preload="none" poster="/gallery-motion.png" width="1536" height="352"></video>
+          </div>
+          <button type="button" id="gallery-motion-toggle" hidden>Play animation</button>
+        </figure>
+        <div class="top-actions gallery-tools">
+          <button id="submit-work-shortcut" class="primary" type="button" hidden>Submit work</button>
+          <button id="invite-shortcut" class="invite-control" type="button" hidden><svg class="ui-icon" aria-hidden="true"><use href="#g-plus"/></svg> Invite teammate</button>
+          <button id="notification-bell" class="icon-button" aria-label="Notifications" type="button" hidden>
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 8h18c0-1-3-1-3-8m-8 12a2 2 0 0 0 4 0"/></svg><i id="notification-count" hidden></i>
+          </button>
+          <button id="refresh-workspace" class="icon-button" aria-label="Refresh workspace" title="Refresh workspace" type="button" hidden><svg class="ui-icon" aria-hidden="true"><use href="#g-refresh"/></svg></button>
+        </div>
+      </header>
+      <div class="demo-bar project-bar" id="project-switch-control" hidden><label>Current project <select id="active-project"></select></label></div>
+      <p id="workspace-status" role="status">Loading your workspace.</p>
+      <p id="workspace-error" class="error" role="alert" tabindex="-1"></p>
+      <div id="workspace-content" hidden>
+        <div data-workspace-page="overview" data-active>
+          <section id="project-dashboard" class="live-dashboard" aria-labelledby="live-dashboard-heading" hidden></section>
+          <section id="overview-empty" class="panel" hidden>
+            <h2>No project yet</h2>
+            <p>Create a project or accept an invitation to see its dashboard.</p>
+            <a class="primary" href="#projects">Go to Projects</a>
+          </section>
+        </div>
+        <div data-workspace-page="my-tasks">
+          <section id="my-tasks" class="panel live-my-tasks" aria-labelledby="my-tasks-heading" hidden></section>
+        </div>
+        <div data-workspace-page="exhibit">
+          <section id="project-exhibit" class="panel exhibit-preview" aria-labelledby="exhibit-preview-title" hidden></section>
+          <p id="exhibit-empty" hidden>Create or join a project to preview its exhibit.</p>
+        </div>
+        <div data-workspace-page="timeline">
+          <section id="project-timeline" class="panel" aria-labelledby="timeline-heading" hidden></section>
+          <p id="timeline-empty" hidden>Create or join a project to see its timeline.</p>
+        </div>
+        <div data-workspace-page="calendar">
+          <section id="project-calendar" class="panel live-calendar" aria-labelledby="live-calendar-heading" hidden></section>
+          <p id="calendar-empty" hidden>Create a project to see its calendar.</p>
+        </div>
+        <div data-workspace-page="projects" class="workspace-grid">
+          <section class="panel" aria-labelledby="project-heading">
+            <h2 id="project-heading">Manage projects</h2>
+            <form id="create-project" class="workspace-form">
+              <label>Project name <input name="title" maxlength="150" required></label>
+              <label>Deadline <input name="deadline" type="date"></label>
+              <button class="primary" type="submit">Create project</button>
+            </form>
+            <div id="project-list"></div>
+          </section>
+          <section id="project-tasks" class="panel project-tasks" aria-labelledby="task-heading" hidden></section>
+        </div>
+        <div data-workspace-page="friends">
+          <section class="panel gallery-form-panel" aria-labelledby="friends-heading">
+            <h2 id="friends-heading">Find a teammate</h2>
+            <form id="send-friend" class="workspace-form">
+              <label>Account ID <input name="accountId" placeholder="GPM-." maxlength="16" autocapitalize="characters" spellcheck="false" required></label>
+              <button class="primary" type="submit">Send friend request</button>
+            </form>
+            <div id="friend-list"></div>
+          </section>
+        </div>
+        <div data-workspace-page="invitations">
+          <section class="panel gallery-form-panel" aria-labelledby="invite-heading">
+            <h2 id="invite-heading">Incoming and sent invitations</h2>
+            <div id="invite-list"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <dialog id="notification-inbox" aria-labelledby="notification-title">
+      <header class="modal-title"><h2 id="notification-title">Notifications</h2><form method="dialog"><button>Close</button></form></header>
+      <p id="notification-status" role="status"></p>
+      <ul id="notification-list"></ul>
+    </dialog>
+    <dialog id="task-picker" aria-labelledby="picker-title"><header class="modal-title"><h2 id="picker-title"></h2><form method="dialog"><button aria-label="Close">Close</button></form></header><div id="picker-list"></div></dialog>
+  </div>
+</body>
+</html>

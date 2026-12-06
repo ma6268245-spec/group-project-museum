@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Your account | Group Project Museum</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/vendor/supabase.js"></script>
+  <script type="module" src="/account.js"></script>
+</head>
+<body class="museum account-page">
+  <header><a class="brand" href="/">Group Project Museum</a><nav aria-label="Museum"><a href="/workspace">Workspace</a></nav></header>
+  <main>
+    <section class="panel account-card" aria-labelledby="account-title">
+      <h1 id="account-title">Your account</h1>
+      <p id="account-status" role="status">Connecting to Supabase.</p>
+      <p id="account-error" class="error" role="alert"></p>
+      <form id="account-form" method="post" hidden>
+        <label>Email <input name="email" type="email" autocomplete="email" required></label>
+        <label id="name-field" hidden>Display name <input name="displayName" autocomplete="nickname" maxlength="80"></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <div class="modal-actions">
+          <button id="account-submit" type="submit" class="primary">Sign in</button>
+          <button id="account-mode" type="button">Create account</button>
+          <button id="forgot-password" type="button">Forgot password?</button>
+          <button id="google-signin" type="button">Continue with Google</button>
+        </div>
+      </form>
+      <form id="recovery-request" method="post" hidden>
+        <label>Account email <input name="email" type="email" autocomplete="email" required></label>
+        <div class="modal-actions">
+          <button type="submit" class="primary">Send reset link</button>
+          <button id="recovery-back" type="button">Back to sign in</button>
+        </div>
+      </form>
+      <form id="recovery-update" method="post" hidden>
+        <label>New password <input name="password" type="password" autocomplete="new-password" minlength="6" required></label>
+        <label>Confirm new password <input name="confirmation" type="password" autocomplete="new-password" minlength="6" required></label>
+        <div class="modal-actions">
+          <button type="submit" class="primary">Update password</button>
+        </div>
+      </form>
+      <div id="account-profile" hidden>
+        <p id="account-name"></p>
+        <p>Account ID <strong id="account-id"></strong></p>
+        <a class="primary" href="/workspace">Open workspace</a>
+        <button id="copy-account" type="button">Copy Account ID</button>
+        <section id="email-reminder-settings" class="email-reminder-settings" aria-labelledby="email-reminder-title" hidden>
+          <h2 id="email-reminder-title">Email reminders</h2>
+          <p>Get one email when you have unfinished tasks due tomorrow.</p>
+          <label><input id="email-reminder-enabled" type="checkbox"> Send reminders to my account email</label>
+          <p id="email-reminder-status" role="status"></p>
+        </section>
+      </div>
+      <div id="session-actions" class="modal-actions" hidden>
+        <button id="sign-out" type="button">Sign out</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
