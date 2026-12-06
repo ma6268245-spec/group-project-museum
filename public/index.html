@@ -9,11 +9,17 @@
   const query = new URLSearchParams(location.search);
   const fragment = new URLSearchParams(location.hash.slice(1));
   const authCallback = query.has('code') || query.has('error') || fragment.has('error');
-  location.replace(authCallback ? '/account' + location.search + location.hash : '/workspace');
+  if (authCallback) location.replace('/account' + location.search + location.hash);
+  else import('/replay.js');
 </script>
 </head>
-<body class="museum">
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div id="app" class="landing-shell">
+<div class="museum">
 <header><a class="brand" href="/workspace">Group Project Museum</a></header>
-<main><p><a class="primary" href="/workspace">Open workspace</a></p></main>
+<main id="content"><p><a class="primary" href="/workspace">Open workspace</a></p></main>
+</div>
+</div>
 </body>
 </html>

@@ -6,6 +6,8 @@ Student teams can organize assignments, submit evidence of their work, and revie
 
 [Open the live workspace](https://group-project-museum.vercel.app/workspace) to sign in, manage your projects, and review team contributions.
 
+[Museum replay](https://group-project-museum.vercel.app/#museum) is an interactive story about a team handoff and its integration checkpoint.
+
 ## Who it helps
 
 | Use case | How it works |
@@ -47,7 +49,7 @@ On Vercel, set the same two Supabase environment variables. The build writes the
 
 | Path | Contents |
 | --- | --- |
-| `public/` | Account, live workspace, public exhibits, and interface assets |
+| `public/` | Museum replay, account, live workspace, public exhibits, and interface assets |
 | `supabase/migrations/` | Schema, access policies, and project workflow functions |
 | `test/` | Automated workflow and account checks |
 | `serve.mjs` and `build.mjs` | Local server and Vercel build |

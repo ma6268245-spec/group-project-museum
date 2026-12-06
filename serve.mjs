@@ -25,6 +25,7 @@ if (projectUrl || publishableKey) {
 }
 const assets = new Map([
   ['/', ['./public/index.html', 'text/html; charset=utf-8']],
+  ['/replay.js', ['./public/replay.js', 'text/javascript; charset=utf-8']],
   ['/account', ['./public/account.html', 'text/html; charset=utf-8']],
   ['/exhibit', ['./public/exhibit.html', 'text/html; charset=utf-8']],
   ['/exhibit.js', ['./public/exhibit.js', 'text/javascript; charset=utf-8']],
