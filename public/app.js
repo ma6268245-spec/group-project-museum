@@ -211,7 +211,7 @@ function museum(){
     <div class="museum-hero"><div class="exhibit-intro"><div class="catalogue">Exhibit 01 / Team handoffs</div><h2>The missed handoff</h2><p>Replay the API change that split the team's timeline.</p></div>${exhibitDisplay(events)}</div>
     <div class="exhibit-actions"><button class="primary" data-action="play"></button><button data-action="reset">Reset</button></div>`+
   '<section class="panel replay"><div class="panel-head"><div><h2>Project replay</h2><p>Wednesday changes the API. Thursday is rehearsal.</p></div><label>Checkpoint <select id="checkpoint">'+checkpointLabels.map((label,i)=>'<option value="'+i+'">'+label+'</option>').join('')+'</select></label></div>'+
-  '<div class="table-wrap"><div class="replay-grid"><span></span>'+exhibitDays.map(day=>'<strong data-replay-day>'+day+'</strong>').join('')+
+  '<p class="replay-scroll-hint">Scroll the timeline to see all five days.</p><div class="table-wrap replay-scroll" tabindex="0" role="region" aria-label="Project replay timeline"><div class="replay-grid"><span></span>'+exhibitDays.map(day=>'<strong data-replay-day>'+day+'</strong>').join('')+
   events.map(([label,event,start,length],i)=>'<strong style="grid-row:'+(i+2)+';grid-column:1">'+label+'</strong><span data-replay-start="'+start+'" class="replay-event '+(i<2?'mismatch':'')+'" style="grid-row:'+(i+2)+';grid-column:'+(start+2)+' / span '+length+'">'+event+'</span>').join('')+'</div></div>'+
   '<label class="scrub">Replay day <input id="replay-day" type="range" min="0" max="4" value="'+replayDay+'"></label><div class="outcome"><strong>Checkpoint outcome</strong><p id="checkpoint-outcome"></p></div></section></main></div>';
 }
