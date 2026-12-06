@@ -1,55 +1,66 @@
 # Group Project Museum
 
-**A team workspace that turns finished student projects into shareable portfolio exhibits.**
+**A private workspace for student teams that turns approved project work into shareable portfolio exhibits.**
 
-Student teams can organize assignments, submit evidence of their work, and review contributions in a private workspace. When a project is ready, the owner can select approved work, write a visitor-facing summary, and share an exhibit with recruiters, professors, or hackathon judges.
+Plan assignments, review contributions, and show recruiters, instructors, or hackathon judges what your team built and who contributed.
 
-[Open the live workspace](https://group-project-museum.vercel.app/workspace) to sign in, manage your projects, and review team contributions.
+[Visit the live site](https://group-project-museum.vercel.app/) · [Try the Museum replay](https://group-project-museum.vercel.app/#museum) · [Open the workspace](https://group-project-museum.vercel.app/workspace)
 
-[Museum replay](https://group-project-museum.vercel.app/#museum) is an interactive story about a team handoff and its integration checkpoint.
-
-## Who it helps
+## What you can do
 
 | Use case | How it works |
 | --- | --- |
-| Course and capstone projects | Invite classmates by Account ID, assign work with acceptance criteria, and track deadlines and prerequisites. |
-| Team reviews | Teammates submit links with notes. Owners approve work or request revisions, and the team can follow the review history. |
-| Portfolio and recruiting | Publish selected contributions with credits and demo links. Visitors can open the exhibit without an account. The owner can revoke its link. |
+| Set up a course project or capstone | Create an account with email and password or Google. Copy your permanent Account ID so teammates can send friend requests and project invitations. Create a project with a deadline, invite teammates, and assign tasks with acceptance criteria and prerequisites. |
+| Submit and review work | Teammates start tasks, report blockers, and submit evidence links with notes. Project owners approve submissions or request revisions. Teammates can resubmit, and the review history stays with the task. |
+| Keep a team on schedule | Use My Tasks to track assignments across projects, the Timeline to follow project activity, and the Calendar to manage deadlines and checkpoints. Export dates as an `.ics` file. The overview shows workload, next steps, and an interactive comparison of planned and completed work. |
+| Share a portfolio exhibit | Choose approved work, write a public summary, add contributor credits and evidence links, and preview the exhibit before publishing. Visitors can use the link without signing in. Unpublishing revokes that link. |
 
-## Built with
+## Public landing page and private workspace
 
-- **Frontend:** HTML, CSS, JavaScript modules, accessible SVG charts, and a dashboard animation that respects reduced-motion preferences.
-- **Backend:** Supabase Auth and PostgreSQL. SQL migrations define row-level security and workflows for project membership, submissions, reviews, and publishing.
-- **Sharing:** Public exhibits read from a separate snapshot with explicit visitor-facing fields. Revoking an exhibit invalidates its previous URL.
-- **Hosting:** Node.js serves the local application. The Vercel build produces static assets and browser configuration.
+The landing page includes **The missed handoff**, an interactive Museum replay. Play through a team handoff, move the integration checkpoint, or reset the timeline to see how the timing affects the project. The replay is available without an account.
+
+The signed-in workspace has eight views: **Overview**, **My Tasks**, **Timeline**, **Project exhibit**, **Calendar**, **Projects**, **Friends**, and **Invitations**. These views use your saved projects and tasks. In-app notifications surface invitations, review activity, and due work. Password recovery is available from the account page. Scheduled email reminders are deferred.
+
+Published exhibits use a snapshot of the fields the owner chooses to share. Workspace membership, task history, and private notes stay within the project. Supabase row-level security controls workspace access.
+
+## Design preview
+
+![Museum replay preview showing the checkpoint timeline and its controls](docs/screenshots/museum.jpg)
+
+*Development screenshot of the Museum replay.*
+
+The interface uses a warm palette of rust (`#78290F`), orange (`#FF7D00`), and cream (`#FFECD1`), with translucent panels, clear form surfaces, and visible hover and keyboard focus states. The workspace header has a terracotta 3D loop with a pause control and a still image for smaller screens or reduced-motion settings.
+
+## Tech stack
+
+- **Frontend** uses HTML, CSS, JavaScript modules, and SVG charts.
+- **Backend** uses Supabase Auth and PostgreSQL for authentication, project data, access policies, and workflow operations.
+- **Hosting** uses a Node.js development server and a Vercel static build.
 
 ## Run locally
 
 Requires Node.js 22 or later.
 
-```sh
-npm ci
-npm start
-```
+1. Run `npm ci` and copy `.env.example` to `.env`.
+2. Set `SUPABASE_URL` to your project URL and `SUPABASE_PUBLISHABLE_KEY` to its browser publishable key.
+3. Apply the SQL migrations in `supabase/migrations/` in order, `001` through `009`, followed by `011`.
+4. Add `http://127.0.0.1:4173/account` to the redirect allowlist in Supabase Authentication URL Configuration.
+5. Run `npm start` and open the [local workspace](http://127.0.0.1:4173/workspace).
 
-Copy `.env.example` to `.env` and configure `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. Use the browser publishable key. Apply migrations 001–009 in order, then 011 for public exhibits. Configure the corresponding `/account` redirect in Supabase Auth. For Google sign-in, follow the [Supabase Google provider guide](https://supabase.com/docs/guides/auth/social-sign-in/auth-google).
+To enable Google sign-in, configure the Google provider in Supabase and register your Supabase Auth callback (`https://<project-ref>.supabase.co/auth/v1/callback`) as an authorized redirect URI in Google Cloud. If your OAuth app is in testing, add the intended users to its test audience. [Supabase Google sign-in guide](https://supabase.com/docs/guides/auth/social-sign-in/auth-google)
 
-Open [the local workspace](http://127.0.0.1:4173/workspace) and sign in to create a project or accept an invitation.
+## Verify and deploy
 
-## Verify and build
+Run `npm test` for automated workflow and account checks. Run `node --env-file=.env build.mjs` to build locally with your Supabase configuration.
 
-```sh
-npm test
-npm run build
-```
-
-On Vercel, set the same two Supabase environment variables. The build writes the hosted site to `dist/`. In Supabase Auth, set the hosted Site URL and allow the hosted `/account` callback. The workspace includes in-app notifications. Scheduled email reminders are outside this release.
+Vercel runs `npm run build` and serves `dist/`. Set the same two Supabase environment variables in Vercel. In Supabase Auth, set the Site URL to the production origin and allow the exact production `/account` URL for sign-in and password recovery redirects.
 
 ## Project structure
 
 | Path | Contents |
 | --- | --- |
-| `public/` | Museum replay, account, live workspace, public exhibits, and interface assets |
-| `supabase/migrations/` | Schema, access policies, and project workflow functions |
-| `test/` | Automated workflow and account checks |
-| `serve.mjs` and `build.mjs` | Local server and Vercel build |
+| `public/` | Museum replay, account, workspace, exhibit pages, and interface assets |
+| `supabase/migrations/` | Database schema, access policies, and project workflow functions |
+| `test/` | Automated checks |
+| `docs/screenshots/` | Project screenshots |
+| `serve.mjs`, `build.mjs`, `vercel.json` | Local server, build, and hosting configuration |
