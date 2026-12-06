@@ -74,7 +74,7 @@ export function renderProgressChart(container, days, total, formatDate, activate
     if (days.length <= 7 || labels.has(i)) {
       svg.append(node('text', {x: x(i), y: 233, 'text-anchor': i === days.length - 1 ? 'end' : 'middle'}, date));
     }
-    const message = `${date} � ${day.completed} completed � ${day.planned} planned`;
+    const message = `${date} · ${day.completed} completed · ${day.planned} planned`;
     const point = node('circle', {cx: x(i), cy: y(day.completed), r: 7, class: 'data-point', tabindex: 0, role: 'button', 'aria-label': message});
     point.addEventListener('pointerenter', () => show(point));
     point.addEventListener('pointerleave', restoreFocus);

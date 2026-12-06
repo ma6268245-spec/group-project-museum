@@ -53,7 +53,7 @@ declare caller uuid := auth.uid(); target uuid;
 begin
   if caller is null then raise exception 'Sign in first.' using errcode = '42501'; end if;
   select p.user_id into target from public.profiles p where p.account_id = upper(trim(target_account_id));
-  if target is null or target = caller then raise exception 'Enter another member's valid Account ID.'; end if;
+  if target is null or target = caller then raise exception 'Enter another member’s valid Account ID.'; end if;
 
   insert into public.friend_requests (low_id, high_id, requester_id)
   values (least(caller, target), greatest(caller, target), caller)
@@ -86,7 +86,7 @@ begin
   perform 1 from public.projects p where p.id = target_project_id and p.owner_id = caller for update;
   if not found then raise exception 'Only the project owner can send invitations.' using errcode = '42501'; end if;
   select p.user_id into target from public.profiles p where p.account_id = upper(trim(target_account_id));
-  if target is null or target = caller then raise exception 'Enter another member's valid Account ID.'; end if;
+  if target is null or target = caller then raise exception 'Enter another member’s valid Account ID.'; end if;
   if exists (select 1 from public.project_members m where m.project_id = target_project_id and m.user_id = target) then
     raise exception 'This account already belongs to the project.';
   end if;

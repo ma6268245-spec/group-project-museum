@@ -4,10 +4,10 @@ export const statuses = {
 };
 
 export function replayOutcome(checkpoint) {
-  if (!checkpoint) return 'No integration check. The mismatch surfaces during Thursday's rehearsal.';
+  if (!checkpoint) return 'No integration check. The mismatch surfaces during Thursday’s rehearsal.';
   if (checkpoint < 3) return 'The check passes. The API changes on Wednesday, after this checkpoint.';
-  if (checkpoint === 3) return 'Wednesday's API change is caught at the checkpoint. The team has time to fix it.';
-  return 'The mismatch surfaces during Thursday's rehearsal. This checkpoint comes later.';
+  if (checkpoint === 3) return 'Wednesday’s API change is caught at the checkpoint. The team has time to fix it.';
+  return 'The mismatch surfaces during Thursday’s rehearsal. This checkpoint comes later.';
 }
 
 export function blocked(task, tasks) {

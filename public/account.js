@@ -59,7 +59,7 @@ async function showProfile(user) {
   recoveryRequest.hidden = recoveryUpdate.hidden = true;
   $('#session-actions').hidden = false;
   $('#account-title').textContent = 'Your account';
-  status('Loading your Account ID.');
+  status('Loading your Account ID…');
   const requestedName = [user.user_metadata?.display_name, user.user_metadata?.full_name, user.user_metadata?.name]
     .find(name => typeof name === 'string' && name.trim())?.trim().slice(0, 80);
   const { data, error } = await client.rpc('ensure_museum_profile', {
@@ -223,7 +223,7 @@ form.addEventListener('submit', async event => {
     return;
   }
   showError('');
-  status(creating ? 'Creating your account.' : 'Signing in.');
+  status(creating ? 'Creating your account…' : 'Signing in…');
   controls.forEach(control => { control.disabled = true; });
   try {
     const { data, error } = creating

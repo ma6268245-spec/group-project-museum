@@ -68,7 +68,7 @@ as $$
 begin
   if exists (select 1 from public.task_dependencies d join public.tasks p on p.id = d.prerequisite_id
     where d.project_id = new.project_id and d.task_id = new.id and p.status <> 'done') then
-    raise exception 'Finish this task's prerequisites before starting or submitting it.';
+    raise exception 'Finish this task’s prerequisites before starting or submitting it.';
   end if;
   return new;
 end;

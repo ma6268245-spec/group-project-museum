@@ -38,7 +38,7 @@ npm start
 
 Open [the local demo](http://127.0.0.1:4173/). The demo runs with sample data and stores demo changes in the browser.
 
-For a live workspace, copy `.env.example` to `.env` and configure `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. Use the browser publishable key. Apply migrations 001-009 in order, then 011 for public exhibits. Configure the corresponding `/account` redirect in Supabase Auth. For Google sign-in, follow the [Supabase Google provider guide](https://supabase.com/docs/guides/auth/social-sign-in/auth-google).
+For a live workspace, copy `.env.example` to `.env` and configure `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. Use the browser publishable key. Apply migrations 001–009 in order, then 011 for public exhibits. Configure the corresponding `/account` redirect in Supabase Auth. For Google sign-in, follow the [Supabase Google provider guide](https://supabase.com/docs/guides/auth/social-sign-in/auth-google).
 
 ## Verify and build
 

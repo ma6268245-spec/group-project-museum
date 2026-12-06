@@ -127,7 +127,7 @@ async function run(operation, success) {
   if (busy) return;
   busy = true;
   errorMessage.textContent = '';
-  status.textContent = 'Working.';
+  status.textContent = 'Working…';
   try {
     await operation();
     status.textContent = success;
@@ -183,9 +183,9 @@ function projectRow(project) {
   if (project.owner) {
     row.append(editProjectDetails(project));
     const form = element('form', '', 'workspace-form');
-    const label = element('label', 'Teammate's Account ID');
+    const label = element('label', 'Teammate’s Account ID');
     const input = element('input');
-    Object.assign(input, { name: 'accountId', required: true, maxLength: 16, placeholder: 'GPM-.', spellcheck: false });
+    Object.assign(input, { name: 'accountId', required: true, maxLength: 16, placeholder: 'GPM-…', spellcheck: false });
     input.id = 'invite-' + project.id;
     const submit = element('button', 'Invite teammate', 'primary');
     label.append(input);
@@ -264,7 +264,7 @@ function assignmentForm(project, members) {
   Object.assign(placeholder, { value: '', disabled: true, selected: true });
   assignee.append(placeholder);
   for (const member of members) {
-    const option = element('option', member.name + ' � ' + member.account_id);
+    const option = element('option', member.name + ' · ' + member.account_id);
     option.value = member.id;
     assignee.append(option);
   }
@@ -380,7 +380,7 @@ function taskRow(task, project, tasks) {
   const assignee = task.assignee || 'Unassigned';
   const due = dateFormat.format(new Date(task.due + 'T12:00:00Z'));
   const displayStatus = taskDisplayStatus(task);
-  row.append(title, element('p', assignee + ' � Due ' + due), element('span', statuses[displayStatus], 'pill ' + displayStatus));
+  row.append(title, element('p', assignee + ' · Due ' + due), element('span', statuses[displayStatus], 'pill ' + displayStatus));
   row.append(element('p', 'Acceptance criteria: ' + task.criteria));
   if (task.prerequisites?.length) {
     const list = element('ul', '', 'task-prerequisites');
@@ -549,7 +549,7 @@ function teamWorkload(members, tasks, assignments) {
     for (const [key, label] of groups) {
       const subset = assigned.filter(task => (['done', 'blocked'].includes(taskDisplayStatus(task)) ? taskDisplayStatus(task) : 'remaining') === key);
       if (!subset.length) continue;
-      const segment = button(String(subset.length), () => pickTask(member.name + ' � ' + label, subset));
+      const segment = button(String(subset.length), () => pickTask(member.name + ' · ' + label, subset));
       segment.className = key;
       segment.style.width = 100 * subset.length / max + '%';
       segment.setAttribute('aria-label', member.name + ', ' + subset.length + ' ' + label.toLowerCase());
@@ -718,9 +718,9 @@ function showCalendar(project, tasks, checkpoints, calendarError) {
     selectCalendarDate([...events.keys()].sort().find(date => date.startsWith(prefix)) || prefix + '-01');
     drawMonth();
   };
-  const previous = button('<', () => shiftMonth(-1));
+  const previous = button('‹', () => shiftMonth(-1));
   previous.setAttribute('aria-label', 'Previous calendar month');
-  const next = button('>', () => shiftMonth(1));
+  const next = button('›', () => shiftMonth(1));
   next.setAttribute('aria-label', 'Next calendar month');
   monthControls.append(previous, label, next);
   const grid = element('div', '', 'cal-grid live-calendar-grid');
@@ -782,9 +782,9 @@ function showCalendar(project, tasks, checkpoints, calendarError) {
   const compactControls = element('div', '', 'month');
   const compactLabel = element('strong');
   const compactGrid = element('div', '', 'cal-grid live-calendar-grid');
-  const back = button('<', () => shiftMonth(-1));
+  const back = button('‹', () => shiftMonth(-1));
   back.setAttribute('aria-label', 'Previous month');
-  const forward = button('>', () => shiftMonth(1));
+  const forward = button('›', () => shiftMonth(1));
   forward.setAttribute('aria-label', 'Next month');
   compactControls.append(back, compactLabel, forward);
   compact.replaceChildren(element('h2', 'Project calendar'), compactControls, compactGrid);
@@ -850,7 +850,7 @@ function exhibitPublishPanel(project, approved, selected) {
   const acknowledge = element('label', '', 'exhibit-publish-consent');
   const consent = element('input');
   Object.assign(consent, {type: 'checkbox', required: true});
-  acknowledge.append(consent, element('span', 'I'm ready to make these details public.'));
+  acknowledge.append(consent, element('span', 'I’m ready to make these details public.'));
   const publish = element('button', 'Publish exhibit', 'primary');
   form.append(acknowledge, publish);
   panel.append(notice, sharing, form, result);
@@ -1176,7 +1176,7 @@ async function loadMyTasks() {
   title.append(heading);
   panel.replaceChildren(title);
   panel.hidden = false;
-  const progressMessage = element('p', 'Loading your assignments.');
+  const progressMessage = element('p', 'Loading your assignments…');
   panel.append(progressMessage);
 
   const projectNames = new Map(projects.map(project => [project.id, project.title]));
@@ -1241,7 +1241,7 @@ async function loadMyTasks() {
       const info = element('div');
       const date = dateFormat.format(new Date(task.due_at));
       const projectTitle = projectNames.get(task.project_id);
-      info.append(element('strong', task.title), element('p', projectTitle + ' � Due ' + date));
+      info.append(element('strong', task.title), element('p', projectTitle + ' · Due ' + date));
       if (task.waiting) {
         info.append(element('p', 'Waiting for ' + task.pendingPrerequisites.map(item => item.title).join(', ')));
       }
@@ -1273,7 +1273,7 @@ async function loadMyTasks() {
 function friendRow(friend) {
   const row = element('article', '', 'workspace-entry');
   const label = { pending: friend.incoming ? 'Incoming request' : 'Request sent', accepted: 'Friend', declined: 'Declined' };
-  row.append(element('h3', friend.name), element('p', friend.account_id + ' � ' + label[friend.status]));
+  row.append(element('h3', friend.name), element('p', friend.account_id + ' · ' + label[friend.status]));
   if (friend.incoming && friend.status === 'pending') {
     row.append(actions(accept => mutate('respond_to_museum_friend_request', {
       requester_account_id: friend.account_id, accept_request: accept,
@@ -1285,7 +1285,7 @@ function friendRow(friend) {
 function invitationRow(invitation) {
   const row = element('article', '', 'workspace-entry');
   const other = (invitation.incoming ? 'From ' : 'To ') + invitation.name;
-  row.append(element('h3', invitation.title), element('p', other + ' � ' + invitation.status));
+  row.append(element('h3', invitation.title), element('p', other + ' · ' + invitation.status));
   if (invitation.incoming && invitation.status === 'pending') {
     row.append(actions(accept => mutate('respond_to_museum_project_invite', {
       invitation_id: invitation.id, accept_invitation: accept,
@@ -1366,7 +1366,7 @@ async function loadReminders() {
 }
 
 bell.addEventListener('click', () => {
-  notificationStatus.textContent = 'Loading notifications.';
+  notificationStatus.textContent = 'Loading notifications…';
   inbox.showModal();
   void refreshReminders();
 });
