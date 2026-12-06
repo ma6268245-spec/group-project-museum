@@ -33,7 +33,7 @@ const seed = [
 const storageKey = 'gpm-demo-v1';
 let state;
 try { state = JSON.parse(localStorage.getItem(storageKey)); } catch {}
-state ||= { tasks: seed, actor:owner, members:['owner','sara','hamza'],
+state ||= { tasks: seed, actor:owner, theme:'terracotta', members:['owner','sara','hamza'],
   invites:[], requests:[], notices:[], activity:[], sent:[],
   checkpoints:[{id:'c1',title:'Integration check',due:day(1)},{id:'c2',title:'Final demo',due:day(4)}]};
 let view, filter={}, range=7, calendar=new Date(), checkpoint=3, replayDay=4, timer;
@@ -86,10 +86,11 @@ function shell(content) {
   '<div class="sidebar-footer"><a class="exhibit-link" href="#museum">'+icon('play')+'<span>Museum replay</span>'+icon('next')+'</a>'+
   '<div class="profile">'+avatar(actor.id)+'<span><strong>'+actor.name+'</strong><small>'+actor.code+'</small></span><button data-action="copy" class="copy" aria-label="Copy Account ID">'+icon('copy')+'</button></div></div></aside>'+
   '<main id="content"><header class="top"><div><div class="crumb">Software engineering / Team workspace</div><h1>'+ (view==='overview'?'Project overview':esc(pageTitle))+'</h1></div><div class="top-actions">'+
+  '<label class="sr" for="theme">Color theme</label><select id="theme"><option value="terracotta">Terracotta Gallery</option><option value="lavender">Cream Studio</option><option value="mint">Dark Terracotta</option></select>'+
   '<button data-action="notifications" class="icon-button" aria-label="Notifications">'+icon('bell')+(unread?'<i>'+unread+'</i>':'')+'</button>'+
   (view==='overview'&&state.members.includes(state.actor)?'<button class="primary" data-action="submit-picker">Submit work</button>':'')+
   (state.actor===owner?'<button class="invite-control" data-action="invite">'+icon('plus')+' Invite teammate</button>':'')+'</div></header>'+
-  '<div class="demo-bar"><span>Demo workspace</span>'+(location.protocol==='file:'?'':'<a href="/account">Your account</a>')+'<label>Preview as <select id="actor">'+people.map(p=>'<option value="'+p.id+'">'+p.name+(p.id===owner?' (owner)':'')+'</option>').join('')+'</select></label></div>'+content+'</main></div>';
+  '<div class="demo-bar"><span>Demo workspace</span>'+(location.protocol==='file:'?'':'<a href="/workspace">Open live workspace</a><a href="/account">Your account</a>')+'<label>Preview as <select id="actor">'+people.map(p=>'<option value="'+p.id+'">'+p.name+(p.id===owner?' (owner)':'')+'</option>').join('')+'</select></label></div>'+content+'</main></div>';
 }
 function navLink([id,label]) {
   const current = view===id ? ' aria-current="page"' : '';
@@ -217,6 +218,7 @@ function render(){
   view=location.hash.slice(1)||'museum';
   if(!names[view]&&view!=='museum') view='overview';
   pageTitle=view==='overview'?'Overview':names[view];
+  document.documentElement.dataset.theme=state.theme;
   const views={overview, timeline:currentTimeline,tasks:taskList,mine:taskList,friends:community,invitations:community};
   const isMember=state.members.includes(state.actor);
   const isPersonal=['friends','invitations'].includes(view);
@@ -230,7 +232,7 @@ function render(){
         '<h3>Completed that day</h3>' + taskRows(state.tasks.filter(t => t.completedAt?.slice(0,10) === point.date)));
     });
   }
-  for(const [id,val] of [['actor',state.actor],['range',range],['checkpoint',checkpoint]]) if($('#'+id)) $('#'+id).value=val;
+  for(const [id,val] of [['theme',state.theme],['actor',state.actor],['range',range],['checkpoint',checkpoint]]) if($('#'+id)) $('#'+id).value=val;
   if(view==='museum'){updateCheckpoint();updateReplay();}
 }
 function modal(title, content){
@@ -367,6 +369,7 @@ document.addEventListener('submit',event=>{
 });
 document.addEventListener('change',event=>{
  const {id,value}=event.target;
+ if(id==='theme'){state.theme=value;save();render();}
  if(id==='actor'){state.actor=value;filter={};save();render();}
  if(id==='range'){range=Number(value);render();}
  if(id==='checkpoint'){checkpoint=Number(value);updateCheckpoint();say(replayOutcome(checkpoint));}

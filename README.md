@@ -4,6 +4,8 @@
 
 Student teams can organize assignments, submit evidence of their work, and review contributions in a private workspace. When a project is ready, the owner can select approved work, write a visitor-facing summary, and share an exhibit with recruiters, professors, or hackathon judges.
 
+[Open the live workspace](https://group-project-museum.vercel.app/workspace) to sign in and use the full project dashboard. [Try the sample project](https://group-project-museum.vercel.app/#overview) to explore with demo data.
+
 ## Who it helps
 
 | Use case | How it works |
