@@ -32,6 +32,11 @@
         <span class="museum-mark" aria-hidden="true"><i></i><i></i><i></i></span>
         <span>Group Project<br>Museum</span>
       </a>
+      <div class="mobile-workspace-actions">
+        <a href="#my-tasks">My Tasks</a>
+        <button id="workspace-menu" type="button" aria-expanded="false" aria-controls="workspace-navigation">Menu</button>
+      </div>
+      <div id="workspace-navigation">
       <div class="nav-group">Workspace</div>
       <nav aria-label="Workspace">
         <a href="#overview" aria-current="page"><svg class="ui-icon" aria-hidden="true"><use href="#g-overview"/></svg>Overview</a>
@@ -46,6 +51,7 @@
         <a href="#friends"><svg class="ui-icon" aria-hidden="true"><use href="#g-friends"/></svg>Friends</a>
         <a href="#invitations"><svg class="ui-icon" aria-hidden="true"><use href="#g-invitations"/></svg>Invitations</a>
       </nav>
+      </div>
       <div class="sidebar-footer">
         <a class="exhibit-link" href="/#museum"><svg class="ui-icon" aria-hidden="true"><use href="#g-play"/></svg>Museum replay<svg class="ui-icon" aria-hidden="true"><use href="#g-next"/></svg></a>
         <a class="profile gallery-account" href="/account">
@@ -121,13 +127,17 @@
               <label>Account ID <input name="accountId" placeholder="GPM-…" maxlength="16" autocapitalize="characters" spellcheck="false" required></label>
               <button class="primary" type="submit">Send friend request</button>
             </form>
+            <button id="copy-invite-id" type="button">Copy my Account ID</button>
             <div id="friend-list"></div>
           </section>
         </div>
         <div data-workspace-page="invitations">
           <section class="panel gallery-form-panel" aria-labelledby="invite-heading">
-            <h2 id="invite-heading">Incoming and sent invitations</h2>
+            <h2 id="invite-heading">Pending invitations</h2>
             <div id="invite-list"></div>
+            <p>Share your Account ID with a project owner so they can invite you.</p>
+            <button id="copy-invite-history-id" type="button">Copy my Account ID</button>
+            <details class="task-drawer"><summary>Invitation history</summary><div id="invite-history"></div></details>
           </section>
         </div>
       </div>
@@ -138,6 +148,8 @@
       <ul id="notification-list"></ul>
     </dialog>
     <dialog id="task-picker" aria-labelledby="picker-title"><header class="modal-title"><h2 id="picker-title"></h2><form method="dialog"><button aria-label="Close">Close</button></form></header><div id="picker-list"></div></dialog>
+    <dialog id="focused-task" aria-labelledby="focused-task-heading"><header class="modal-title"><h2 id="focused-task-heading">Task details</h2><form method="dialog"><button>Close</button></form></header><p id="focused-task-status" role="status"></p><p id="focused-task-error" class="error" role="alert" tabindex="-1"></p><div id="focused-task-content"></div></dialog>
+    <dialog id="public-preview" aria-labelledby="public-preview-heading"><header class="modal-title"><h2 id="public-preview-heading">Public exhibit preview</h2><form method="dialog"><button>Close</button></form></header><div id="public-preview-content"></div></dialog>
   </div>
 </body>
 </html>

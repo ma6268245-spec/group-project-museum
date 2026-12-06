@@ -28,6 +28,7 @@ const assets = new Map([
   ['/account', ['./public/account.html', 'text/html; charset=utf-8']],
   ['/exhibit', ['./public/exhibit.html', 'text/html; charset=utf-8']],
   ['/exhibit.js', ['./public/exhibit.js', 'text/javascript; charset=utf-8']],
+  ['/exhibit-content.js', ['./public/exhibit-content.js', 'text/javascript; charset=utf-8']],
   ['/workspace', ['./public/workspace.html', 'text/html; charset=utf-8']],
   ['/gallery-motion.mp4', ['./public/gallery-motion.mp4', 'video/mp4']],
   ['/gallery-motion.png', ['./public/gallery-motion.png', 'image/png']],

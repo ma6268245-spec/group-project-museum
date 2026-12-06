@@ -529,3 +529,65 @@ dialog input,dialog select {border:1px solid var(--border);border-radius:7px;bac
 
 .sidebar nav a[aria-current] {box-shadow:inset 2px 0 var(--tangerine)}
 .sidebar a:focus-visible {outline-color:var(--cream)}
+
+/* Keep interactive controls readable against the gallery's translucent surfaces. */
+:root {--field-border:#a67b61}
+:root[data-theme=mint] {--field-border:#c5946e}
+:is(.account-card,.workspace-form,.exhibit-publish-form,dialog) :is(input:not([type=checkbox]):not([type=range]),textarea,select) {
+  background:var(--paper);border-color:var(--field-border);color:var(--ink);
+}
+dialog, .account-page .account-card {
+  background:var(--paper);color:var(--ink);backdrop-filter:none;
+}
+.replay-event.faded {opacity:1;background:var(--paper);color:var(--muted);border:1px dashed var(--field-border)}
+.account-google {display:grid;gap:8px;margin:18px 0 12px}
+.account-google button,.account-submit-row .primary {width:100%;justify-content:center}
+.account-google p {text-align:center;margin:0}
+.account-help {display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:8px}
+.account-help button {color:var(--accent);border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.account-page .account-card :focus-visible,.museum .public-exhibit :focus-visible {outline-color:var(--accent)}
+
+.landing-intro {padding-top:clamp(26px,5vw,66px)}
+.landing-intro h1 {font-size:clamp(2.6rem,6vw,5.7rem);max-width:17ch}
+.landing-intro > p {font-size:clamp(1rem,2vw,1.25rem);color:var(--ivory)}
+.landing-actions {display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:20px}
+.landing-actions a {min-height:44px;display:inline-flex;align-items:center}
+.landing-actions .primary {background:var(--cream);color:var(--rust);border-color:var(--cream)}
+.landing-secondary {padding:.48rem .72rem;border:1px solid var(--ivory);border-radius:8px;color:var(--ivory);text-decoration:none}
+.landing-sample {color:var(--ivory);padding:0 6px;text-underline-offset:3px}
+.exhibit-intro h2 {font-size:clamp(2.35rem,5vw,5rem);line-height:1;margin:12px 0}
+.exhibit-actions {width:min(1040px,100%)}
+.public-exhibit-editor {border-top:1px solid var(--border);margin-top:24px;padding-top:10px}
+.exhibit-publish-actions {justify-content:flex-start}
+.exhibit-evidence {display:inline-block;margin-top:.4rem}
+.exhibit-credit {font-weight:650}
+.public-exhibit > a {margin-top:1rem}
+.public-exhibit > a[hidden] {display:none}
+
+.dashboard-priority {display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin-bottom:20px;padding-block:12px;border-block:1px solid var(--border)}
+.dashboard-priority p {margin:0}
+.dashboard-priority button {white-space:normal;text-align:left}
+.calendar-upcoming {border-top:1px solid var(--border);margin-top:18px}
+.calendar-upcoming button {display:block;width:100%;text-align:left;margin:6px 0}
+#focused-task-content h3 {font-size:1.35rem}
+#focused-task-status:empty,#focused-task-error:empty {display:none}
+[data-workspace-view="friends"] :is(#project-context,#project-switch-control,#invite-shortcut,#submit-work-shortcut),
+[data-workspace-view="invitations"] :is(#project-context,#project-switch-control,#invite-shortcut,#submit-work-shortcut),
+[data-workspace-view="my-tasks"] :is(#project-context,#project-switch-control,#invite-shortcut) {display:none}
+.mobile-workspace-actions {display:none}
+@media(max-width:820px) {
+  .gallery-workspace .sidebar {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .mobile-workspace-actions {display:flex;align-items:center;gap:6px}
+  .mobile-workspace-actions a,.mobile-workspace-actions button {display:inline-flex;align-items:center;min-height:44px;padding:6px 9px}
+  .mobile-workspace-actions a {color:var(--side-text);text-underline-offset:3px}
+  #workspace-navigation,.gallery-workspace .sidebar-footer {display:none;grid-column:1/-1}
+  .gallery-workspace .sidebar:has(#workspace-menu[aria-expanded="true"]) #workspace-navigation {display:block}
+  .gallery-workspace .sidebar:has(#workspace-menu[aria-expanded="true"]) .sidebar-footer {display:flex}
+  #workspace-navigation nav a {min-height:44px}
+  .gallery-workspace .sidebar .brand {font-size:1rem;gap:6px}
+  .gallery-workspace .sidebar .museum-mark {width:32px}
+}
+@media(max-width:540px) {
+  .gallery-workspace .top h1 {font-size:clamp(2.1rem,9vw,3rem)}
+  .dashboard-priority {align-items:flex-start;display:grid;gap:8px}
+}

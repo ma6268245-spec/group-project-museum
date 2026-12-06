@@ -1,5 +1,6 @@
 import { renderProgressChart } from './progress-chart.js';
 import { formatProjectCalendar, metrics, progress, statuses } from './domain.js';
+import { renderExhibitCards } from './exhibit-content.js';
 
 const $ = selector => document.querySelector(selector);
 const status = $('#workspace-status');
@@ -14,7 +15,7 @@ const motionToggle = $('#gallery-motion-toggle');
 const motionPreference = matchMedia('(min-width: 1081px) and (prefers-reduced-motion: no-preference)');
 let motionPaused = false;
 const pages = {
-  overview: 'Project overview', 'my-tasks': 'My Tasks', calendar: 'Project calendar', timeline: 'Project timeline', exhibit: 'Project exhibit',
+  overview: 'Project overview', 'my-tasks': 'My Tasks', calendar: 'Project deadlines', timeline: 'Project activity', exhibit: 'Project exhibit',
   projects: 'Projects', friends: 'Friends', invitations: 'Project invitations',
 };
 let client;
@@ -30,6 +31,18 @@ let timelineFilter = 'all';
 let calendarMonth;
 let calendarDay;
 let currentPage;
+let taskProject;
+let projectTasks = [];
+let focusedTaskId;
+const taskDialog = $('#focused-task');
+const workspaceMenu = $('#workspace-menu');
+workspaceMenu.addEventListener('click', () => {
+  workspaceMenu.setAttribute('aria-expanded', String(workspaceMenu.getAttribute('aria-expanded') === 'false'));
+});
+$('#workspace-navigation').addEventListener('click', event => {
+  if (event.target.closest('a')) workspaceMenu.setAttribute('aria-expanded', 'false');
+});
+taskDialog.addEventListener('close', () => { focusedTaskId = null; });
 const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeZone: 'UTC' });
 const dayFormat = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', timeZone: 'UTC' });
 const monthFormat = new Intl.DateTimeFormat(undefined, { month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -81,6 +94,8 @@ function showPage(page, focus = false) {
   if (!Object.hasOwn(pages, page)) page = 'overview';
   if (page === currentPage) return;
   currentPage = page;
+  document.body.dataset.workspaceView = page;
+  workspaceMenu.setAttribute('aria-expanded', 'false');
   syncHeaderMotion();
   pageTitle.textContent = pages[page];
   for (const view of document.querySelectorAll('[data-workspace-page]')) {
@@ -126,17 +141,19 @@ async function rpc(name, args) {
 async function run(operation, success) {
   if (busy) return;
   busy = true;
-  errorMessage.textContent = '';
-  status.textContent = 'Working…';
+  const feedback = taskDialog.open ? $('#focused-task-status') : status;
+  const errorOutput = taskDialog.open ? $('#focused-task-error') : errorMessage;
+  errorOutput.textContent = '';
+  feedback.textContent = 'Working…';
   try {
     await operation();
-    status.textContent = success;
+    feedback.textContent = success;
   } catch (error) {
-    status.textContent = '';
-    errorMessage.textContent = error.code === 'PGRST202'
+    feedback.textContent = '';
+    errorOutput.textContent = error.code === 'PGRST202'
       ? 'The database migration for this workspace feature still needs to be applied.'
       : error.message || 'The workspace could not be updated.';
-    errorMessage.focus();
+    errorOutput.focus();
   } finally {
     busy = false;
   }
@@ -150,7 +167,8 @@ function mutate(name, args, success, form, afterSave) {
     try {
       await loadWorkspace();
     } catch {
-      errorMessage.textContent = 'Your change was saved. Use Refresh workspace to reload the lists.';
+      const target = taskDialog.open ? $('#focused-task-error') : errorMessage;
+      target.textContent = 'Your change was saved. Use Refresh workspace to reload the lists.';
     }
   }, success);
 }
@@ -189,7 +207,7 @@ function projectRow(project) {
     input.id = 'invite-' + project.id;
     const submit = element('button', 'Invite teammate', 'primary');
     label.append(input);
-    form.append(label, submit);
+    form.append(label, submit, button('Copy my Account ID', copyWorkspaceId));
     bindForm(form, 'send_museum_project_invite', fields => ({
       target_project_id: project.id, target_account_id: fields.get('accountId'),
     }), 'Project invitation sent.');
@@ -451,8 +469,9 @@ function projectProgress(tasks) {
   const title = element('div', '', 'panel-head');
   const intro = element('div');
   intro.append(element('h2', 'Completed tasks'), element('p', 'Approved submissions against planned deadlines.'));
+  const rangeNote = element('p', '', 'chart-range-note');
   title.append(intro, rangeLabel);
-  chart.append(title, legend, graph, detail);
+  chart.append(title, rangeNote, legend, graph, detail);
 
   function draw() {
     const days = Array.from({ length: chartRange }, (_, i) => {
@@ -461,6 +480,8 @@ function projectProgress(tasks) {
       return date.toISOString().slice(0, 10);
     });
     const values = progress(tasks.map(task => ({ ...task, completedAt: task.completed_at })), days);
+    rangeNote.hidden = tasks.some(task => task.due >= days[0] && task.due <= days.at(-1));
+    rangeNote.textContent = 'No task deadlines fall in this date range.';
     renderProgressChart(graph, values, tasks.length,
       date => dayFormat.format(new Date(date + 'T12:00:00Z')),
       (_point, message) => { detail.textContent = message; });
@@ -482,15 +503,22 @@ function galleryIcon(name) {
 }
 
 function openProjectTask(task, submit = false) {
-  navigate('projects');
-  const heading = document.getElementById('task-' + task.id);
-  if (!heading) return false;
-  if (heading.closest('.live-task').hidden) $('#clear-project-task-filters').click();
-  const input = submit && heading.parentElement.querySelector('input[name="url"]');
+  const current = projectTasks.find(item => item.id === task.id);
+  if (!current || !taskProject) return false;
+  const row = taskRow(current, taskProject, projectTasks);
+  row.querySelector('h3').removeAttribute('id');
+  focusedTaskId = current.id;
+  $('#focused-task-content').replaceChildren(element('p', taskProject.title, 'exhibit-preview-label'), row);
+  if (!taskDialog.open) {
+    $('#focused-task-status').textContent = '';
+    $('#focused-task-error').textContent = '';
+    taskDialog.showModal();
+  }
+  const input = submit && row.querySelector('input[name="url"]');
   if (input) {
     input.closest('details').open = true;
     input.focus();
-  } else heading.focus();
+  } else row.querySelector('h3').focus();
   return true;
 }
 
@@ -618,7 +646,20 @@ function showDashboard(project, members, tasks, assignments, checkpoints, calend
   if (!updates.length) activity.append(element('p', 'Submissions and approvals will appear here.'));
   const lower = element('div', '', 'dashboard');
   lower.append(teamWorkload(members, tasks, assignments), activity);
-  panel.replaceChildren(heading, columns, taskStats(tasks), lower);
+  const priority = element('section', '', 'dashboard-priority');
+  const mine = tasks.filter(task => task.mine && task.status !== 'done').sort((a, b) => a.due.localeCompare(b.due));
+  const review = tasks.filter(task => task.status === 'review');
+  const next = upcoming[0];
+  priority.append(
+    element('h2', 'Next steps'),
+    button(mine.length ? 'Your next task: ' + mine[0].title : 'View My Tasks', () => {
+      if (mine.length) openProjectTask(mine[0]);
+      else navigate('my-tasks');
+    }),
+  );
+  if (next) priority.append(element('p', 'Next deadline: ' + next.title + ' · ' + dayFormat.format(new Date(next.date + 'T12:00:00Z'))));
+  if (project.owner && review.length) priority.append(button('Review submissions (' + review.length + ')', () => pickTask('Review submissions', review)));
+  panel.replaceChildren(heading, priority, columns, taskStats(tasks), lower);
   panel.hidden = false;
 
   const eligible = tasks.filter(t => t.mine && !t.waiting && ['todo', 'active', 'changes'].includes(t.status));
@@ -751,6 +792,21 @@ function showCalendar(project, tasks, checkpoints, calendarError) {
       editor.append(element('summary', 'New checkpoint'), checkpointForm(project, calendarDay));
       dayPanel.append(editor);
     }
+    const upcoming = [...events.keys()].filter(date => date >= today && date !== calendarDay).sort().slice(0, 3);
+    if (upcoming.length) {
+      const agenda = element('section', '', 'calendar-upcoming');
+      agenda.append(element('h3', 'Upcoming dates'));
+      for (const date of upcoming) {
+        const label = dayFormat.format(new Date(date + 'T12:00:00Z'));
+        const names = events.get(date).map(item => item.title).join(', ');
+        agenda.append(button(label + ' · ' + names, () => {
+          selectCalendarDate(date);
+          drawMonth();
+          grid.querySelector('[data-day="' + date + '"]')?.focus();
+        }));
+      }
+      dayPanel.append(agenda);
+    }
   }
 
   function renderDays(target, openAgenda) {
@@ -800,9 +856,9 @@ function showCalendar(project, tasks, checkpoints, calendarError) {
 
 function exhibitPublishPanel(project, approved, selected) {
   let currentToken = null;
-  const panel = element('details', '', 'task-drawer exhibit-curator');
+  const panel = element('section', '', 'public-exhibit-editor');
   panel.hidden = true;
-  panel.append(element('summary', 'Publish a public exhibit'));
+  panel.append(element('h3', 'Publish a public exhibit'));
   const notice = element('p', 'Anyone with the link can see the title, summary, and work details entered here. Use contributor names only with their permission.');
   const result = element('p');
   result.setAttribute('role', 'status');
@@ -852,7 +908,25 @@ function exhibitPublishPanel(project, approved, selected) {
   Object.assign(consent, {type: 'checkbox', required: true});
   acknowledge.append(consent, element('span', 'I’m ready to make these details public.'));
   const publish = element('button', 'Publish exhibit', 'primary');
-  form.append(acknowledge, publish);
+  const draft = () => ({
+    title: title.value,
+    summary: summary.value,
+    work: pieces.filter(({task}) => selected.has(task.submissions[0].id))
+      .map(({task, workTitle, credit, description, url}) => ({
+        task_id: task.id, title: workTitle.value, credit: credit.value, description: description.value, url: url.value,
+      })),
+  });
+  const preview = button('Preview public exhibit', () => {
+    const current = draft();
+    const cards = element('section', '', 'exhibit-work');
+    if (current.work.length) renderExhibitCards(cards, current.work);
+    else cards.append(element('p', 'Select approved work to include it in this exhibit.'));
+    $('#public-preview-content').replaceChildren(element('h3', current.title), element('p', current.summary), cards);
+    $('#public-preview').showModal();
+  });
+  const controls = element('div', '', 'modal-actions exhibit-publish-actions');
+  controls.append(preview, publish);
+  form.append(acknowledge, controls);
   panel.append(notice, sharing, form, result);
 
   function showLink(token) {
@@ -865,17 +939,14 @@ function exhibitPublishPanel(project, approved, selected) {
 
   form.addEventListener('submit', event => {
     event.preventDefault();
-    const work = pieces.filter(({task}) => selected.has(task.submissions[0].id))
-      .map(({task, workTitle, credit, description, url}) => ({
-        task_id: task.id, title: workTitle.value, credit: credit.value, description: description.value, url: url.value,
-      }));
+    const {title, summary, work} = draft();
     if (work.length < 1 || work.length > 12) {
       result.textContent = 'Choose between one and twelve approved submissions.';
       return;
     }
     void run(async () => {
       const token = await rpc('publish_museum_exhibit', {
-        target_project_id: project.id, exhibit_title: title.value, exhibit_summary: summary.value, exhibit_work: work,
+        target_project_id: project.id, exhibit_title: title, exhibit_summary: summary, exhibit_work: work,
         expected_token: currentToken,
       });
       showLink(token);
@@ -951,8 +1022,7 @@ function showProjectExhibit(project, tasks) {
       date.dateTime = task.completed_at;
       card.append(element('h4', task.title), element('p', contributor), date);
       const open = button('View approved submission', () => {
-        if (openProjectTask(task)) document.getElementById('task-' + task.id)
-          .closest('.live-task').querySelector('.task-submissions')?.closest('details').setAttribute('open', '');
+        if (openProjectTask(task)) taskDialog.querySelector('.task-submissions')?.closest('details').setAttribute('open', '');
       });
       card.append(open);
       work.append(card);
@@ -1136,6 +1206,8 @@ async function loadTasks() {
   $('#project-timeline').hidden = true;
   $('#project-exhibit').hidden = true;
   const project = projects.find(item => item.id === activeProjectId);
+  taskProject = project;
+  projectTasks = [];
   $('#submit-work-shortcut').hidden = true;
   $('#invite-shortcut').hidden = true;
   if (!project) return;
@@ -1155,6 +1227,8 @@ async function loadTasks() {
   for (const task of tasks) {
     task.waiting = waitsForPrerequisites(task, task.prerequisites || []);
   }
+  projectTasks = tasks;
+  if (focusedTaskId && !openProjectTask({ id: focusedTaskId })) taskDialog.close();
   showDashboard(project, members, tasks, new Map(assigned.map(task => [task.id, task.assignee_id])), checkpoints || [], calendarError);
   showCalendar(project, tasks, checkpoints, calendarError);
   showTimeline(project, tasks, checkpoints || [], calendarError);
@@ -1163,7 +1237,19 @@ async function loadTasks() {
   heading.id = 'task-heading';
   heading.tabIndex = -1;
   panel.replaceChildren(heading);
-  if (project.owner) panel.append(assignmentForm(project, members));
+  if (project.owner) {
+    const ownerActions = element('div', '', 'modal-actions');
+    const assign = button('Assign a task', () => {
+      const form = panel.querySelector('.task-form');
+      form?.querySelector('input')?.focus();
+      form?.scrollIntoView({ block: 'nearest' });
+    });
+    const review = tasks.filter(task => task.status === 'review');
+    const reviewButton = button('Review submissions (' + review.length + ')', () => pickTask('Review submissions', review));
+    reviewButton.disabled = review.length === 0;
+    ownerActions.append(assign, reviewButton);
+    panel.append(ownerActions, assignmentForm(project, members));
+  }
   panel.append(projectTaskList(project, tasks));
   panel.hidden = false;
 }
@@ -1248,8 +1334,7 @@ async function loadMyTasks() {
       const open = button('Open task', () => run(async () => {
         activeProjectId = task.project_id;
         syncProjectPicker();
-        navigate('projects');
-        await loadTasks();
+        if (taskProject?.id !== task.project_id) await loadTasks();
         if (!openProjectTask(task)) throw new Error('This task is unavailable. Refresh your workspace for the latest assignments.');
       }, ''));
       open.setAttribute('aria-label', 'Open ' + task.title + ' in ' + projectTitle);
@@ -1399,7 +1484,9 @@ async function loadWorkspace() {
   syncProjectPicker();
   renderList('#project-list', projects, projectRow, 'Create a project or accept an invitation.');
   renderList('#friend-list', data.friends, friendRow, 'No friend requests yet.');
-  renderList('#invite-list', data.invitations, invitationRow, 'No project invitations yet.');
+  const inbox = data.invitations.filter(invitation => invitation.incoming && invitation.status === 'pending');
+  renderList('#invite-list', inbox, invitationRow, 'No pending invitations.');
+  renderList('#invite-history', data.invitations.filter(invitation => !inbox.includes(invitation)), invitationRow, 'No invitation history.');
   content.hidden = false;
   syncHeaderMotion();
   bell.hidden = false;
@@ -1413,6 +1500,18 @@ bindForm($('#send-friend'), 'send_museum_friend_request', fields => ({
   target_account_id: fields.get('accountId'),
 }), 'Friend request sent.');
 refresh.addEventListener('click', () => run(loadWorkspace, 'Workspace refreshed.'));
+async function copyWorkspaceId() {
+  const accountId = $('#workspace-account-id').textContent;
+  try {
+    await navigator.clipboard.writeText(accountId);
+    status.textContent = 'Account ID copied.';
+  } catch {
+    status.textContent = 'Your Account ID is ' + accountId + '.';
+  }
+}
+for (const id of ['copy-invite-id', 'copy-invite-history-id']) {
+  $('#' + id).addEventListener('click', copyWorkspaceId);
+}
 projectPicker.addEventListener('change', () => {
   if (busy) {
     syncProjectPicker();

@@ -206,8 +206,9 @@ function updateReplay(){
 }
 function museum(){
   const events=[['Frontend','Build with the v1 sample',0,2],['API','Response changes to v2',2,1],['Seed data','Prepare sample data',1,2],['QA','Rehearse the demo',3,2]];
-  return `<div class="museum"><header><a class="brand" href="#museum">${museumMark}<span>Group Project<br>Museum</span></a><nav aria-label="Museum"><a href="#museum" aria-current="page">Exhibits</a><a href="${location.protocol==="file:" ? "#overview" : "/workspace"}">Workspace <span aria-hidden="true">↗</span></a></nav></header>
-    <main id="content"><div class="museum-hero"><div class="exhibit-intro"><div class="catalogue">Exhibit 01 / Team handoffs</div><h1>The missed handoff</h1><p>Replay the API change that split the team’s timeline.</p></div>${exhibitDisplay(events)}</div>
+  return `<div class="museum"><header><a class="brand" href="#museum">${museumMark}<span>Group Project<br>Museum</span></a></header>
+    <main id="content"><section class="museum-hero landing-intro"><h1>Turn team projects into portfolio exhibits</h1><p>Assign work, review submissions, and share what each teammate contributed.</p><div class="landing-actions"><a class="primary" href="#overview">Try sample project</a>${location.protocol==='file:'?'':'<a class="landing-secondary" href="/workspace">Open workspace</a><a class="landing-sample" href="/exhibit?sample=1">View a sample exhibit</a>'}</div></section>
+    <div class="museum-hero"><div class="exhibit-intro"><div class="catalogue">Exhibit 01 / Team handoffs</div><h2>The missed handoff</h2><p>Replay the API change that split the team's timeline.</p></div>${exhibitDisplay(events)}</div>
     <div class="exhibit-actions"><button class="primary" data-action="play"></button><button data-action="reset">Reset</button></div>`+
   '<section class="panel replay"><div class="panel-head"><div><h2>Project replay</h2><p>Wednesday changes the API. Thursday is rehearsal.</p></div><label>Checkpoint <select id="checkpoint">'+checkpointLabels.map((label,i)=>'<option value="'+i+'">'+label+'</option>').join('')+'</select></label></div>'+
   '<div class="table-wrap"><div class="replay-grid"><span></span>'+exhibitDays.map(day=>'<strong data-replay-day>'+day+'</strong>').join('')+

@@ -17,14 +17,16 @@
       <p id="account-status" role="status">Connecting to Supabase…</p>
       <p id="account-error" class="error" role="alert"></p>
       <form id="account-form" method="post" hidden>
+        <div class="account-google"><button id="google-signin" type="button">Continue with Google</button><p>Or continue with email</p></div>
         <label>Email <input name="email" type="email" autocomplete="email" required></label>
         <label id="name-field" hidden>Display name <input name="displayName" autocomplete="nickname" maxlength="80"></label>
         <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
-        <div class="modal-actions">
+        <div class="modal-actions account-submit-row">
           <button id="account-submit" type="submit" class="primary">Sign in</button>
+        </div>
+        <div class="account-help">
           <button id="account-mode" type="button">Create account</button>
           <button id="forgot-password" type="button">Forgot password?</button>
-          <button id="google-signin" type="button">Continue with Google</button>
         </div>
       </form>
       <form id="recovery-request" method="post" hidden>
@@ -44,6 +46,7 @@
       <div id="account-profile" hidden>
         <p id="account-name"></p>
         <p>Account ID <strong id="account-id"></strong></p>
+        <p>Share this ID with teammates so they can invite you to a project.</p>
         <a class="primary" href="/workspace">Open workspace</a>
         <button id="copy-account" type="button">Copy Account ID</button>
         <section id="email-reminder-settings" class="email-reminder-settings" aria-labelledby="email-reminder-title" hidden>
