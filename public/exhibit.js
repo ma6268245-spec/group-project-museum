@@ -19,26 +19,7 @@ function showUnavailable(message) {
 }
 
 try {
-  if (!params.has('id') && params.get('sample') === '1') {
-    $('#public-exhibit-label').hidden = false;
-    $('#public-exhibit-replay').hidden = false;
-    showExhibit({
-      title: 'Campus Atlas',
-      summary: 'How a student team designed a campus map for step-free routes and caught an API mismatch before its demo rehearsal.',
-      work: [
-        {
-          title: 'Step-free route prototype',
-          credit: 'Sara · Frontend and interaction design',
-          description: 'Built the campus map interaction and made the step-free entrance visible at phone width. The interactive replay shows the frontend work and the API handoff that affected it.',
-        },
-        {
-          title: 'Integration checkpoint',
-          credit: 'Hamza · QA and integration',
-          description: 'Compared the frontend behavior with the revised API response at the checkpoint. The replay shows how moving that checkpoint changes whether the mismatch is caught before rehearsal.',
-        },
-      ],
-    });
-  } else if (!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(token || '')) {
+  if (!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(token || '')) {
     showUnavailable('This exhibit link is unavailable. Ask the project owner for a current link.');
   } else {
     const response = await fetch('/config.json');

@@ -4,7 +4,7 @@
 
 Student teams can organize assignments, submit evidence of their work, and review contributions in a private workspace. When a project is ready, the owner can select approved work, write a visitor-facing summary, and share an exhibit with recruiters, professors, or hackathon judges.
 
-[Open the live workspace](https://group-project-museum.vercel.app/workspace) to sign in and use the full project dashboard. [Try the sample project](https://group-project-museum.vercel.app/#overview) to explore with demo data.
+[Open the live workspace](https://group-project-museum.vercel.app/workspace) to sign in, manage your projects, and review team contributions.
 
 ## Who it helps
 
@@ -13,14 +13,6 @@ Student teams can organize assignments, submit evidence of their work, and revie
 | Course and capstone projects | Invite classmates by Account ID, assign work with acceptance criteria, and track deadlines and prerequisites. |
 | Team reviews | Teammates submit links with notes. Owners approve work or request revisions, and the team can follow the review history. |
 | Portfolio and recruiting | Publish selected contributions with credits and demo links. Visitors can open the exhibit without an account. The owner can revoke its link. |
-
-## Screenshots
-
-| Project workspace | Project museum |
-| --- | --- |
-| ![Project dashboard with a curved progress chart and upcoming work](docs/screenshots/workspace.jpg) | ![Museum replay showing how the sample team built its project](docs/screenshots/museum.jpg) |
-
-Screenshots use the built-in Campus Atlas sample project. Open **Museum replay** to see the project story or use **Preview as** in the demo workspace to try a different team role.
 
 ## Built with
 
@@ -38,9 +30,9 @@ npm ci
 npm start
 ```
 
-Open [the local demo](http://127.0.0.1:4173/). The demo runs with sample data and stores demo changes in the browser.
+Copy `.env.example` to `.env` and configure `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. Use the browser publishable key. Apply migrations 001–009 in order, then 011 for public exhibits. Configure the corresponding `/account` redirect in Supabase Auth. For Google sign-in, follow the [Supabase Google provider guide](https://supabase.com/docs/guides/auth/social-sign-in/auth-google).
 
-For a live workspace, copy `.env.example` to `.env` and configure `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. Use the browser publishable key. Apply migrations 001–009 in order, then 011 for public exhibits. Configure the corresponding `/account` redirect in Supabase Auth. For Google sign-in, follow the [Supabase Google provider guide](https://supabase.com/docs/guides/auth/social-sign-in/auth-google).
+Open [the local workspace](http://127.0.0.1:4173/workspace) and sign in to create a project or accept an invitation.
 
 ## Verify and build
 
@@ -55,7 +47,7 @@ On Vercel, set the same two Supabase environment variables. The build writes the
 
 | Path | Contents |
 | --- | --- |
-| `public/` | Demo, account, live workspace, public exhibits, and interface assets |
+| `public/` | Account, live workspace, public exhibits, and interface assets |
 | `supabase/migrations/` | Schema, access policies, and project workflow functions |
 | `test/` | Automated workflow and account checks |
 | `serve.mjs` and `build.mjs` | Local server and Vercel build |

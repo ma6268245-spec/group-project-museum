@@ -2,15 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Plan student projects and replay the decisions that shape them.">
+<meta name="description" content="Manage team projects, review work, and publish portfolio exhibits.">
 <title>Group Project Museum</title>
 <link rel="stylesheet" href="/styles.css">
-<script type="module" src="/app.js"></script>
+<script type="module">
+  const query = new URLSearchParams(location.search);
+  const fragment = new URLSearchParams(location.hash.slice(1));
+  const authCallback = query.has('code') || query.has('error') || fragment.has('error');
+  location.replace(authCallback ? '/account' + location.search + location.hash : '/workspace');
+</script>
 </head>
-<body>
-<a class="skip" href="#content">Skip to content</a>
-<div id="app"></div>
-<dialog id="dialog"></dialog>
-<div id="announcement" class="sr" role="status"></div>
+<body class="museum">
+<header><a class="brand" href="/workspace">Group Project Museum</a></header>
+<main><p><a class="primary" href="/workspace">Open workspace</a></p></main>
 </body>
 </html>

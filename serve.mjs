@@ -33,7 +33,6 @@ const assets = new Map([
   ['/gallery-motion.mp4', ['./public/gallery-motion.mp4', 'video/mp4']],
   ['/gallery-motion.png', ['./public/gallery-motion.png', 'image/png']],
   ['/styles.css', ['./public/styles.css', 'text/css; charset=utf-8']],
-  ['/app.js', ['./public/app.js', 'text/javascript; charset=utf-8']],
   ['/progress-chart.js', ['./public/progress-chart.js', 'text/javascript; charset=utf-8']],
   ['/domain.js', ['./public/domain.js', 'text/javascript; charset=utf-8']],
   ['/account.js', ['./public/account.js', 'text/javascript; charset=utf-8']],
